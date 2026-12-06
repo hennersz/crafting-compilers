@@ -190,11 +190,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795866654,
-        "narHash": "sha256-GQaco7rqSvNRvle/ovUilH8+DOKHQCsgecY0SHQp0Ww=",
+        "lastModified": 1796122893,
+        "narHash": "sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "89db5ee865dba0736efc680a51a726e7fb4152d7",
+        "rev": "0239e8531fa85b5e6c75eb4bac462c20a9aae230",
         "type": "github"
       },
       "original": {
@@ -262,11 +262,11 @@
         "poetry2nix": "poetry2nix"
       },
       "locked": {
-        "lastModified": 1795754220,
-        "narHash": "sha256-v5zml+tbU/pP9GgjVTbHsBDXQUva6YSOzPjzDDEtst4=",
+        "lastModified": 1796207474,
+        "narHash": "sha256-VPGMFroLBtwYSVVNOpRpTazREsctLH9xVY8mxcIdn8o=",
         "owner": "hennersz",
         "repo": "std-dev-env",
-        "rev": "5dfd40a434995cab66d848aa6e8141cc0e5da6bb",
+        "rev": "fc160b715a9a6d4537567ca88a8a7db174b855c3",
         "type": "github"
       },
       "original": {
