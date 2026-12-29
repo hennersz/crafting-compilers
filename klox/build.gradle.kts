@@ -7,7 +7,6 @@ plugins {
     application
     jacoco
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
-    id("org.graalvm.buildtools.native") version "1.1.20"
 }
 
 group = "net.morti"
@@ -18,7 +17,7 @@ sourceSets.main {
 }
 
 dependencies {
-    testImplementation(kotlin("test:2.1.0"))
+    testImplementation(kotlin("test"))
     testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
     testImplementation("com.github.stefanbirkner:system-lambda:1.2.1")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")

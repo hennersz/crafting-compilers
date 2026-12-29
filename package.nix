@@ -10,7 +10,6 @@ buildGradleApplication {
   pname = "klox";
   version = version;
   src = ./klox;
-  nativeBuildInputs = [pkgs.libgcc];
   meta = with lib; {
     description = "A lox interpreter written in kotlin";
     longDescription = ''

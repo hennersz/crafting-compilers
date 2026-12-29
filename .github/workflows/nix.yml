@@ -30,15 +30,25 @@ jobs:
     - name: Restore and save Nix store
       uses: nix-community/cache-nix-action@v7
       with:
-        primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock', 'klox/gradle/wrapper/verification-metadata.xml') }}
+        primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock', 'package.nix', 'klox/gradle/verification-metadata.xml') }}
+        # fall back to the newest cache so dependency bumps only fetch the delta
+        restore-prefixes-first-match: nix-${{ runner.os }}-
+        # only main writes the cache; PRs restore it
+        save: ${{ github.ref == 'refs/heads/main' }}
         purge: true
-        # purge all versions of the cache
         purge-prefixes: nix-${{ runner.os }}-
-        # created more than 3600 seconds ago relative to the start of the `Post Restore` phase
-        purge-created: 0
-        # except the version with the `primary-key`, if it exists
+        # keep caches younger than a week so a PR run never races a purge
+        purge-created: 604800
         purge-primary-key: never
-    - run: nix -L build .
+    - name: Build klox
+      # transient 429s from Maven Central / plugin portal; fetched deps are kept between attempts
+      run: |
+        for attempt in 1 2 3; do
+          nix -L build . && exit 0
+          echo "build attempt $attempt failed, retrying"
+          sleep $((attempt * 30))
+        done
+        exit 1
     - name: Check klox
       run: |
         nix develop --no-pure-eval --command \

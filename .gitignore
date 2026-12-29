@@ -24,3 +24,5 @@ result
 
 tests/reports
 
+.pre-commit-config.yaml
+
