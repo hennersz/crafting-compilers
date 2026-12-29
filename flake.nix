@@ -6,7 +6,9 @@
     flake-utils.url = "github:numtide/flake-utils";
 #    devenv.url = "github:cachix/devenv";
     std-dev-env.url = "github:hennersz/std-dev-env";
+    std-dev-env.inputs.nixpkgs.follows = "nixpkgs";
     build-gradle-application.url = "github:raphiz/buildGradleApplication";
+    build-gradle-application.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = { self, nixpkgs, flake-utils, std-dev-env, build-gradle-application, ... } @ inputs:
@@ -15,15 +17,8 @@
         version = nixpkgs.lib.strings.trim (builtins.readFile ./version);
         overlays = [
           (final: prev: rec {
-            jdk = prev.graalvmPackages.graalvm-ce;
-            java = jdk;
+            jdk = prev.jdk25_headless;
             gradle = prev.gradle_9.override { java = jdk; };
-            kotlin = prev.kotlin.override { jre = jdk; };
-            convco = prev.convco.overrideAttrs (old: {
-              preBuild = (old.preBuild or "") + ''
-                export LIBGIT2_NO_VENDOR=0
-              '';
-            });
           })
           build-gradle-application.overlays.default
         ];
@@ -55,7 +50,7 @@
         devShells.default = std-dev-env.lib.base.devenv {
           inherit pkgs inputs;
           env.JAVA_HOME = "${jdk}";
-          packages = [ kotlin jdk coreutils gradle updateVerificationMetadata self.packages."${system}".klox test-klox bats generate git convco ];
+          packages = [ jdk coreutils gradle updateVerificationMetadata test-klox bats generate git convco ];
           scripts = {
             tests.exec = ''
                 unit-tests
@@ -104,16 +99,6 @@
 
         packages = rec { 
           klox = pkgs.callPackage ./package.nix { inherit version; };
-          klox-native = (pkgs.callPackage ./package.nix { inherit version; buildTask = "nativeCompile";}).overrideDerivation (oldAttrs: {
-            installPhase = ''
-              runHook preInstall
-              pushd build/native/nativeCompile
-              mkdir -p $out/bin
-              cp klox $out/bin/klox
-              popd
-              runHook postInstall
-            '';
-           });
           default = klox;
         };
 
