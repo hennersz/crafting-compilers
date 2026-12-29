@@ -10,6 +10,12 @@ buildGradleApplication {
   pname = "klox";
   version = version;
   src = ./klox;
+  # mirror first: Maven Central and the plugin portal rate limit CI runners (429)
+  repositories = [
+    "https://maven-central.storage-download.googleapis.com/maven2/"
+    "https://plugins.gradle.org/m2/"
+    "https://repo1.maven.org/maven2/"
+  ];
   meta = with lib; {
     description = "A lox interpreter written in kotlin";
     longDescription = ''
