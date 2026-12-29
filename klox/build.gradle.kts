@@ -3,7 +3,7 @@ import java.io.PrintWriter
 import java.nio.file.Files
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     application
     jacoco
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
